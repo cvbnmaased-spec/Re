@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>คำขอจากลูกถึงคุณแม่คนสวย</title>
+  <style>
+    * { box-sizing: border-box; font-family: sans-serif; }
+    body {
+      background: #122230 url('1786536877629.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      text-align: center;
+      padding: 20px 10px;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .overlay {
+      background: rgba(18, 34, 48, 0.85);
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      z-index: -1;
+    }
+    .box {
+      background: rgba(42, 60, 75, 0.9);
+      padding: 25px 20px;
+      border-radius: 16px;
+      max-width: 380px;
+      width: 100%;
+      margin: auto;
+      border: 1px solid #5680A9;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      position: relative;
+    }
+    h2 { color: #87CEEB; margin-bottom: 20px; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    .b {
+      background: #4682B4;
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 16px;
+      flex: 1;
+      transition: 0.2s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .b:hover { background: #5a9bd4; }
+    
+    /* หน้า 2 สไตล์ */
+    .qr-img {
+      width: 100%;
+      max-width: 250px;
+      border-radius: 10px;
+      border: 3px solid #87CEEB;
+      margin: 15px 0;
+      background: #fff;
+    }
+    .text-black-top { font-weight: bold; color: #000; background: #fff; display: inline-block; padding: 4px 12px; border-radius: 4px; margin-bottom: 8px; font-size: 15px; }
+    .text-red { color: #FF5252; font-weight: bold; font-size: 15px; margin: 5px 0; }
+    .text-blue { color: #87CEEB; font-weight: bold; font-size: 14px; margin: 10px 0; }
+    .apology-box {
+      background: rgba(15, 25, 35, 0.7);
+      border: 1px dashed #87CEEB;
+      padding: 10px;
+      border-radius: 8px;
+      margin-top: 15px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .blur-bg-text {
+      position: relative;
+      color: #87CEEB;
+      font-weight: bold;
+      font-size: 16px;
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .blur-bg-text::before {
+      content: "สแกนQR code";
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(135, 206, 235, 0.2);
+      filter: blur(4px);
+      z-index: 1;
+    }
+    .blur-bg-text span {
+      position: relative;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="overlay"></div>
+
+  <!-- หน้าที่ 1: ดักทางแม่ -->
+  <div id="page1" class="box">
+    <h2>👑 คุณท่านมีตังค์หรือเปล่า?</h2>
+    <div class="btn-group">
+      <button class="b" onclick="goToPage2()">ตกลง</button>
+      <button id="btnNo" class="b" style="background: #555;" onmouseover="changeBtn()" onclick="goToPage2()">ไม่</button>
+    </div>
+  </div>
+
+  <!-- หน้าที่ 2: หน้าเปย์และเคลียร์ใจ -->
+  <div id="page2" class="box" style="display:none;">
+    <div class="text-black-top">สแกนเลย</div>
+    <div class="text-red">ใช้แอปธนาคารในการสแกน!!</div>
+    
+    <!-- แทนที่ด้วยชื่อไฟล์รูป QR Code ของ Pond -->
+    <img src="1000005629.jpg" alt="QR Code" class="qr-img">
+
+    <div class="text-blue">กดข้างล่างสุดก่อนสแกน</div>
+
+    <div class="apology-box">
+      เรื่องที่เราทะเลาะกันแล้วสรุปว่าแม่ผิด...<br>
+      <span style="color: #FFD700; font-weight: bold;">สแกน QR code ข้างบน 130 เพื่อเป็นคำขอโทษนะครับแม่ ❤️</span>
+    </div>
+
+    <div class="blur-bg-text">
+      <span>กดเลย!!</span>
+    </div>
+  </div>
+
+  <script>
+    // ฟังก์ชันสลับปุ่ม "ไม่" ให้กลายเป็น "ตกลง"
+    function changeBtn() {
+      var btn = document.getElementById('btnNo');
+      btn.innerText = "ตกลง";
+      btn.style.background = "#4682B4";
+    }
+
+    // ฟังก์ชันเปลี่ยนไปหน้า 2
+    function goToPage2() {
+      document.getElementById('page1').style.display = 'none';
+      document.getElementById('page2').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
